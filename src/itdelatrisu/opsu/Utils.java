@@ -1,19 +1,19 @@
 /*
- * opsu! - an open-source osu! client
- * Copyright (C) 2014-2017 Jeffrey Han
+ * opsu! - 一个开源的osu!客户端
+ * 版权所有 (C) 2014-2017 Jeffrey Han
  *
- * opsu! is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * opsu!是自由软件：你可以重新分发它并修改它
+ * 根据GNU通用公共许可证的条款，由
+ * 自由软件基金会，许可证版本3或
+ * (根据你的选择)任何更高版本。
  *
- * opsu! is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * opsu!的发布是希望它能被使用，
+ * 但没有任何保证；甚至没有暗示的保证
+ * 适销性或特定用途的适用性。请参见
+ * GNU通用公共许可证了解更多信息。
  *
- * You should have received a copy of the GNU General Public License
- * along with opsu!.  If not, see <http://www.gnu.org/licenses/>.
+ * 你应该已经收到了一份GNU通用公共许可证
+ * 如果没有，请参阅 <http://www.gnu.org/licenses/>。
  */
 
 package itdelatrisu.opsu;
@@ -91,28 +91,28 @@ import net.lingala.zip4j.exception.ZipException;
  */
 public class Utils {
 	/**
-	 * List of illegal filename characters.
+	 * 文件名中的非法字符列表。
 	 * @see #cleanFileName(String, char)
 	 */
 	private final static int[] illegalChars = {
-		34, 60, 62, 124, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-		11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
-		24, 25, 26, 27, 28, 29, 30, 31, 58, 42, 63, 92, 47
+		34, 60, 62, 124, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,  // 非法字符数组：包括引号、尖括号、管道符等
+		11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,  // 继续非法字符数组
+		24, 25, 26, 27, 28, 29, 30, 31, 58, 42, 63, 92, 47   // 最后一部分非法字符：冒号、星号、问号、反斜杠、正斜杠
 	};
 	static {
-		Arrays.sort(illegalChars);
+		Arrays.sort(illegalChars);  // 对非法字符数组进行排序以便于二分查找
 	}
 
-	/** Minimum memory used by the JVM (in bytes) before running "optional" garbage collection. */
+	/** JVM使用的最小内存阈值（字节），用于运行"可选"垃圾回收。 */
 	private static final long GC_MEMORY_THRESHOLD = 150 * 1_000_000L;  // 150MB
 
-	/** Baseline memory used by the JVM (in bytes). */
+	/** JVM使用的基准内存（字节）。 */
 	private static long baselineMemoryUsed = 0;
 
-	// game-related variables
+	// 游戏相关变量
 	private static Input input;
 
-	// This class should not be instantiated.
+	// 这个类不应该被实例化。
 	private Utils() {}
 
 	/**

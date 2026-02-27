@@ -1,19 +1,19 @@
 /*
- * opsu! - an open-source osu! client
- * Copyright (C) 2014-2017 Jeffrey Han
+ * opsu! - 一个开源的osu!客户端
+ * 版权所有 (C) 2014-2017 Jeffrey Han
  *
- * opsu! is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * opsu!是自由软件：你可以重新分发它并修改它
+ * 根据GNU通用公共许可证的条款，由
+ * 自由软件基金会，许可证版本3或
+ * (根据你的选择)任何更高版本。
  *
- * opsu! is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * opsu!的发布是希望它能被使用，
+ * 但没有任何保证；甚至没有暗示的保证
+ * 适销性或特定用途的适用性。请参见
+ * GNU通用公共许可证了解更多信息。
  *
- * You should have received a copy of the GNU General Public License
- * along with opsu!.  If not, see <http://www.gnu.org/licenses/>.
+ * 你应该已经收到了一份GNU通用公共许可证
+ * 如果没有，请参阅 <http://www.gnu.org/licenses/>。
  */
 
 package itdelatrisu.opsu;
@@ -59,20 +59,20 @@ import org.sqlite.SQLiteException;
  * Creates game container, adds all other states, and initializes song data.
  */
 public class Opsu extends StateBasedGame {
-	/** Game states. */
+	/** 游戏状态枚举定义 */
 	public static final int
-		STATE_SPLASH        = 0,
-		STATE_MAINMENU      = 1,
-		STATE_BUTTONMENU    = 2,
-		STATE_SONGMENU      = 3,
-		STATE_GAME          = 4,
-		STATE_GAMEPAUSEMENU = 5,
-		STATE_GAMERANKING   = 6,
-		STATE_DOWNLOADSMENU = 7;
+		STATE_SPLASH        = 0,  // 启动画面状态
+		STATE_MAINMENU      = 1,  // 主菜单状态
+		STATE_BUTTONMENU    = 2,  // 按钮菜单状态
+		STATE_SONGMENU      = 3,  // 歌曲选择菜单状态
+		STATE_GAME          = 4,  // 游戏主状态
+		STATE_GAMEPAUSEMENU = 5,  // 游戏暂停菜单状态
+		STATE_GAMERANKING   = 6,  // 游戏排名状态
+		STATE_DOWNLOADSMENU = 7;  // 下载菜单状态
 
 	/**
-	 * Constructor.
-	 * @param name the program name
+	 * 构造函数。
+	 * @param name 程序名称
 	 */
 	public Opsu(String name) {
 		super(name);
@@ -80,14 +80,14 @@ public class Opsu extends StateBasedGame {
 
 	@Override
 	public void initStatesList(GameContainer container) throws SlickException {
-		addState(new Splash(STATE_SPLASH));
-		addState(new MainMenu(STATE_MAINMENU));
-		addState(new ButtonMenu(STATE_BUTTONMENU));
-		addState(new SongMenu(STATE_SONGMENU));
-		addState(new Game(STATE_GAME));
-		addState(new GamePauseMenu(STATE_GAMEPAUSEMENU));
-		addState(new GameRanking(STATE_GAMERANKING));
-		addState(new DownloadsMenu(STATE_DOWNLOADSMENU));
+		addState(new Splash(STATE_SPLASH));           // 添加启动画面状态
+		addState(new MainMenu(STATE_MAINMENU));       // 添加主菜单状态
+		addState(new ButtonMenu(STATE_BUTTONMENU));   // 添加按钮菜单状态
+		addState(new SongMenu(STATE_SONGMENU));       // 添加歌曲选择菜单状态
+		addState(new Game(STATE_GAME));               // 添加游戏状态
+		addState(new GamePauseMenu(STATE_GAMEPAUSEMENU)); // 添加游戏暂停菜单状态
+		addState(new GameRanking(STATE_GAMERANKING)); // 添加游戏排名状态
+		addState(new DownloadsMenu(STATE_DOWNLOADSMENU)); // 添加下载菜单状态
 	}
 
 	/**
@@ -218,9 +218,9 @@ public class Opsu extends StateBasedGame {
 	public boolean closeRequested() {
 		int id = this.getCurrentStateID();
 
-		// intercept close requests in game-related states and return to song menu
+		// 在游戏相关状态下拦截关闭请求并返回歌曲菜单
 		if (id == STATE_GAME || id == STATE_GAMEPAUSEMENU || id == STATE_GAMERANKING) {
-			// start playing track at preview position
+			// 在预览位置开始播放音轨
 			SongMenu songMenu = (SongMenu) this.getState(Opsu.STATE_SONGMENU);
 			if (id == STATE_GAMERANKING) {
 				GameData data = ((GameRanking) this.getState(Opsu.STATE_GAMERANKING)).getGameData();
@@ -235,7 +235,7 @@ public class Opsu extends StateBasedGame {
 					songMenu.resetTrackOnLoad();
 			}
 
-			// reset game data
+			// 重置游戏数据
 			if (UI.getCursor().isBeatmapSkinned())
 				UI.getCursor().reset();
 			songMenu.resetGameDataOnLoad();
@@ -244,7 +244,7 @@ public class Opsu extends StateBasedGame {
 			return false;
 		}
 
-		// show confirmation dialog if any downloads are active
+		// 如果有任何下载活动，则显示确认对话框
 		if (DownloadList.get().hasActiveDownloads() &&
 			UI.showExitConfirmation(DownloadList.EXIT_CONFIRMATION))
 			return false;
@@ -256,13 +256,13 @@ public class Opsu extends StateBasedGame {
 	}
 
 	/**
-	 * Closes all resources.
+	 * 关闭所有资源。
 	 */
 	public static void close() {
-		// close databases
+		// 关闭数据库
 		DBController.closeConnections();
 
-		// cancel all downloads
+		// 取消所有下载
 		DownloadList.get().cancelAllDownloads();
 	}
 
