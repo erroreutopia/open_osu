@@ -1,19 +1,19 @@
 /*
- * opsu! - an open-source osu! client
- * Copyright (C) 2014-2017 Jeffrey Han
+ * opsu! - 一个开源的osu!客户端
+ * 版权所有 (C) 2014-2017 Jeffrey Han
  *
- * opsu! is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * opsu!是自由软件：你可以重新分发它并修改它
+ * 根据GNU通用公共许可证的条款，由
+ * 自由软件基金会，许可证版本3或
+ * (根据你的选择)任何更高版本。
  *
- * opsu! is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * opsu!的发布是希望它能被使用，
+ * 但没有任何保证；甚至没有暗示的保证
+ * 适销性或特定用途的适用性。请参见
+ * GNU通用公共许可证了解更多信息。
  *
- * You should have received a copy of the GNU General Public License
- * along with opsu!.  If not, see <http://www.gnu.org/licenses/>.
+ * 你应该已经收到了一份GNU通用公共许可证
+ * 如果没有，请参阅 <http://www.gnu.org/licenses/>。
  */
 
 package itdelatrisu.opsu;
@@ -26,39 +26,41 @@ import java.net.URLEncoder;
  * Project-specific constants.
  */
 public class OpsuConstants {
-	/** Project name. */
+	/** 项目特定常量。 */
+public class OpsuConstants {
+	/** 项目名称。 */
 	public static final String PROJECT_NAME = "opsu!";
 
-	/** Project author. */
+	/** 项目作者。 */
 	public static final String PROJECT_AUTHOR = "@itdelatrisu";
 
-	/** Website address. */
+	/** 网站地址。 */
 	public static final URI WEBSITE_URI = URI.create("https://itdelatrisu.github.io/opsu/");
 
-	/** Repository address. */
+	/** 仓库地址。 */
 	public static final URI REPOSITORY_URI = URI.create("https://github.com/itdelatrisu/opsu");
 
-	/** Credits address. */
+	/** 致谢地址。 */
 	public static final URI CREDITS_URI = URI.create("https://github.com/itdelatrisu/opsu/blob/master/CREDITS.md");
 
-	/** Issue reporting address. */
+	/** 问题报告地址。 */
 	public static final String ISSUES_URL = "https://github.com/itdelatrisu/opsu/issues/new?title=%s&body=%s";
 
-	/** Address containing the latest version file. */
+	/** 包含最新版本文件的地址。 */
 	public static final String VERSION_REMOTE = "https://raw.githubusercontent.com/itdelatrisu/opsu/gh-pages/version";
 
-	/** Changelog address. */
+	/** 更新日志地址。 */
 	private static final String CHANGELOG_URL = "https://github.com/itdelatrisu/opsu/releases/tag/%s";
 
-	/** Returns the changelog URI for the given version. */
+	/** 返回给定版本的更新日志URI。 */
 	public static URI getChangelogURI(String version) {
 		try {
 			return URI.create(String.format(CHANGELOG_URL, URLEncoder.encode(version, "UTF-8")));
 		} catch (UnsupportedEncodingException e) {
-			return WEBSITE_URI;
+			return WEBSITE_URI;  // 如果编码失败，返回网站地址
 		}
 	}
 
-	// This class should not be instantiated.
+	// 这个类不应该被实例化。
 	private OpsuConstants() {}
 }

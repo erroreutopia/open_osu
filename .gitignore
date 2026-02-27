@@ -1,32 +1,68 @@
-/Import/
-/Replays/
-/Screenshots/
-/Skins/
-/SongPacks/
-/Songs/
-/Temp/
-/.opsu.log
-/.opsu.cfg
-/.opsu.db*
-/.opsu_scores.db
-
-# Eclipse
-/.settings/
-/bin/
-.metadata
-.classpath
-.project
-.externalToolBuilders/
-
-# IntelliJ
-.idea/
-*.iml
-*.iws
-*.ipr
-
-# Gradle
-.gradle
+```
+# Compiled and build artifacts
+*.class
+*.o
+*.obj
+*.out
 build/
+dist/
 
+# Dependencies
+lib/
+libs/
+target/
+.gradle/
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# System files
+.DS_Store
 Thumbs.db
-/target
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
+
+# MyPy cache
+.mypy_cache/
+# PyTest cache
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Compressed files
+*.zip
+*.gz
+*.tar
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.zst
+*.lz4
+*.lzh
+*.cab
+*.arj
+*.rpm
+*.deb
+*.Z
+*.lz
+*.lzo
+```
